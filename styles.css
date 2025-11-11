@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+/* ==============================
+   COLOR VARIABLES
+   ============================== */
+:root {
+  --bg: #05080c;
+  --panel: #0d1b2a;
+  --ink: #00fff9;
+  --ink-dim: #cfffff;
+  --edge: #00fff9;
+  --nav: #001f2b;
+  --header: #000814;
+  --ink-invert: #000814;
+  --accent: #00fff9;
+
+  /* ✅ Smooth, single-layer gradient for animation */
+  --bg-grad: linear-gradient(135deg, #000814 0%, #001d34 40%, #000b16 100%);
+}
+
+/* ==============================
+   LIGHT THEME
+   ============================== */
+body.light-theme {
+  --bg: #f7fbff;
+  --panel: #ffffff;
+  --ink: #0b2447;
+  --ink-dim: #3a4f7a;
+  --edge: #5b8cff;
+  --nav: #e9f1ff;
+  --header: #eef4ff;
+  --ink-invert: #ffffff;
+
+  --bg-grad: linear-gradient(
+    180deg,
+    #eef4ff 0%,
+    #ffffff 50%,
+    #dee9ff 100%
+  );
+
+  /* ✅ Light theme also animates */
+  background: var(--bg-grad);
+  background-size: 400% 400%;
+  animation: neonShift 18s ease infinite;
+}
+
+/* ==============================
+   GLOBAL
+   ============================== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+
+/* ==============================
+   ANIMATED GRADIENT BACKGROUND
+   ============================== */
+body {
+  font-family: 'Orbitron', 'Courier New', monospace;
+  background: var(--bg-grad);
+  color: var(--ink);
+
+  /* ✅ Stable, single-layer animation */
+  background-size: 400% 400%;
+  animation: neonShift 18s ease infinite;
+}
+
+@keyframes neonShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==============================
+   HEADER
+   ============================== */
+#main-header {
+  background: var(--header);
+  padding: 20px;
+  border-bottom: 2px solid var(--edge);
+  text-align: center;
+  box-shadow: 0 0 10px var(--edge);
+}
+
+#main-header h1 {
+  margin: 0;
+  color: var(--ink);
+  text-shadow: 0 0 10px var(--edge);
+}
+
+.header-widgets {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ==============================
+   THEME TOGGLE BUTTON
+   ============================== */
+#themeToggle {
+  background: var(--accent);
+  color: var(--ink-invert);
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+#themeToggle:hover {
+  box-shadow: 0 0 12px var(--edge);
+}
+
+/* ==============================
+   NAVIGATION
+   ============================== */
+#main-nav {
+  text-align: center;
+  padding: 10px;
+  background: var(--nav);
+  border-bottom: 1px solid var(--edge);
+}
+#main-nav a {
+  margin: 0 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+}
+#main-nav a:hover {
+  text-shadow: 0 0 10px var(--edge);
+}
+#main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--edge);
+}
+
+/* ==============================
+   CONTENT PANELS
+   ============================== */
+.content-card,
+#intro-section {
+  width: min(100%, 980px);
+  margin: 40px auto;
+  background: var(--panel);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  box-shadow: 0 0 18px var(--edge);
+}
+
+/* ==============================
+   HOME PAGE LAYOUT
+   ============================== */
+.intro-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  align-items: center;
+}
+.intro-text {
+  flex: 1;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.intro-media img {
+  width: 260px;
+  border-radius: 12px;
+  border: 2px solid var(--edge);
+  box-shadow: 0 0 15px var(--edge);
+}
+
+@media (max-width: 860px) {
+  .intro-grid { flex-direction: column-reverse; text-align: center; }
+  .intro-text { text-align: center; }
+}
+
+/* ==============================
+   TABLES
+   ============================== */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { padding: 12px; border: 1px solid var(--edge); }
+
+/* ==============================
+   FORM 
+   ============================== */
+.contact-form { width: min(100%, 720px); margin: 20px auto; }
+
+label { font-weight: bold; color: var(--ink-dim); display: block; }
+
+.form-row { margin-bottom: 15px; }
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  background: #001f2b;
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--ink-invert);
+  padding: 12px 22px;
+  display: block;
+  margin: 10px auto;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 15px var(--edge);
+  transform: translateY(-2px);
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+#main-footer {
+  text-align: center;
+  padding: 18px;
+  background: var(--header);
+  border-top: 2px solid var(--edge);
+  box-shadow: 0 0 12px var(--edge);
+}
+#main-footer a {
+  color: var(--ink);
+  font-weight: bold;
+}
+#main-footer a:hover {
+  text-shadow: 0 0 10px var(--edge);
+}
